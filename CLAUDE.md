@@ -37,3 +37,7 @@ After every change, give a short summary with:
 ### 4. Keep PROGRESS.md up to date
 - When I approve a completed step (its "Done when" check passes), tick it, move **Current step** forward, and add one line to the Log.
 - Record any deviation from the plan or key decision in the Log, e.g. a different library, or which novelty ideas I picked.
+
+### 5. Update README.md with every commit
+- Every commit must include a README.md update that reflects the new state: layer status, setup/run instructions, repo layout, and anything newly usable.
+- The README is the public, portfolio-facing page: describe only what actually works now and mark the rest as planned.
