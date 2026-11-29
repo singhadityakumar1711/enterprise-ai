@@ -45,6 +45,7 @@ Running the API and database (`make up`) arrives at the end of Step 0.
 ## Repo layout (current)
 
 ```
+.claude/skills/frontend-design/ # Claude Code skill for the chat UI's visual design (see below)
 .env.example                    # template for all settings (copy to .env)
 pyproject.toml / uv.lock        # Python dependencies (uv)
 .python-version                 # pins Python 3.12
@@ -53,6 +54,14 @@ PROGRESS.md                     # current step, checklist, decision log
 ```
 
 The full target layout is in the [plan](enterprise-ai-assistant-plan.md#repo-layout).
+
+## Built with Claude Code
+
+This project is built with [Claude Code](https://claude.com/claude-code) as a pair programmer. Project instructions are in [CLAUDE.md](CLAUDE.md). Project-scoped skills live in `.claude/skills/` and load automatically for anyone who opens the repo in Claude Code:
+
+| Skill | Source | Used for |
+|---|---|---|
+| `frontend-design` | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/frontend-design) @ `e4bb5d9`, unmodified, Apache-2.0 | A distinctive, accessible Next.js chat UI (Base step) |
 
 ## Docs
 

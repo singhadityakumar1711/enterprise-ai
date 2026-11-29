@@ -27,6 +27,11 @@ out/
 # Small synthetic datasets in data/synthetic and data/evals ARE committed.
 data/raw/
 
+# --- Claude Code ---
+# .claude/skills/ IS committed (shared project skills).
+# settings.local.json holds personal, machine-specific permissions - keep it local.
+.claude/settings.local.json
+
 # --- Misc ---
 *.log
 .DS_Store
