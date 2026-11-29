@@ -4,7 +4,7 @@ An internal company assistant built layer by layer: a base LLM call plus seven p
 
 It's a portfolio project by a Data Engineer moving into Applied AI, so it leans on data engineering: an incremental ingestion pipeline, Postgres + pgvector, and data-quality checks.
 
-> **Status:** 🚧 Early build, Step 0 (Foundation). The project config is in place, but nothing runs yet. See [PROGRESS.md](PROGRESS.md).
+> **Status:** 🚧 Early build, Step 0 (Foundation). A minimal FastAPI app with a `/health` endpoint runs locally. Docker and Postgres come next. See [PROGRESS.md](PROGRESS.md).
 
 ## The 8 layers
 
@@ -40,15 +40,39 @@ cp .env.example .env     # then fill in real values (never commit .env)
 uv sync                  # creates .venv with Python 3.12 and all dependencies
 ```
 
-Running the API and database (`make up`) arrives at the end of Step 0.
+### Run the API locally (no Docker yet)
+
+```bash
+uv run uvicorn app.main:app --reload       # serves http://localhost:8000
+curl http://localhost:8000/health          # {"status":"ok","env":"dev","version":"0.1.0"}
+```
+
+Interactive API docs: http://localhost:8000/docs
+
+### Checks
+
+```bash
+uv run ruff check . && uv run ruff format --check .   # lint + formatting
+uv run pytest                                          # tests
+```
+
+Running everything in Docker (`make up`: API + Postgres with healthchecks) arrives at the end of Step 0.
 
 ## Repo layout (current)
 
 ```
 .claude/skills/frontend-design/ # Claude Code skill for the chat UI's visual design (see below)
+app/
+  config.py                     # typed settings from env vars / .env (pydantic-settings)
+  main.py                       # FastAPI app: /health (and /chat from the Base step)
+tests/
+  conftest.py                   # shared fixtures: isolate tests from env vars / cached settings
+  test_health.py                # /health + settings tests (pytest, TestClient)
 .env.example                    # template for all settings (copy to .env)
+.gitattributes                  # forces LF line endings (Docker-safe on Windows)
 pyproject.toml / uv.lock        # Python dependencies (uv)
 .python-version                 # pins Python 3.12
+REVISION_GUIDE.md               # step-by-step build notes for revision (updated every commit)
 enterprise-ai-assistant-plan.md # full plan: stack, datasets, timeline, "Done when" checks
 PROGRESS.md                     # current step, checklist, decision log
 ```
@@ -67,3 +91,4 @@ This project is built with [Claude Code](https://claude.com/claude-code) as a pa
 
 - [Action plan](enterprise-ai-assistant-plan.md): architecture, stack, datasets and week-by-week timeline
 - [Progress](PROGRESS.md): what's done and the decisions taken
+- [Revision guide](REVISION_GUIDE.md): step-by-step build notes with commands, code, concepts and interview questions

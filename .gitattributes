@@ -1,0 +1,19 @@
+# Line-ending rules for this repo. These override each machine's git settings
+# (e.g. Windows core.autocrlf=true), so everyone - and every Docker build - gets the same files.
+
+# Default: git decides if a file is text; text files are stored AND checked out with LF.
+# LF matters because Docker containers are Linux: a CRLF shell script fails with
+# "/bin/sh^M: bad interpreter", and Makefiles/entrypoints break in similar ways.
+* text=auto eol=lf
+
+# Windows-only scripts genuinely need CRLF.
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# Binary files: never touch line endings, never try to diff/merge as text.
+*.png  binary
+*.jpg  binary
+*.ico  binary
+*.pdf  binary
+*.zip  binary

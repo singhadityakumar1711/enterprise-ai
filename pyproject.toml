@@ -11,22 +11,26 @@ version = "0.1.0"
 description = "8-layer internal company AI assistant (RAG, tools, RBAC, guardrails, cache, evals)"
 requires-python = ">=3.12,<3.13"    # pinned to 3.12 to match the Docker image
 dependencies = [
-    "fastapi>=0.115",               # web framework for the API (/health now, /chat next)
-    "uvicorn[standard]>=0.32",      # ASGI server that actually runs FastAPI
-    "pydantic-settings>=2.6",       # loads typed config from env vars / .env
+    "fastapi>=0.115", # web framework for the API (/health now, /chat next)
+    "uvicorn[standard]>=0.32", # ASGI server that actually runs FastAPI
+    "pydantic-settings>=2.6", # loads typed config from env vars / .env
 ]
 
 # Dev-only tools (PEP 735 dependency groups). uv installs the "dev" group by default.
 [dependency-groups]
 dev = [
-    "ruff>=0.8",                    # linter + formatter (replaces flake8, isort, black)
-    "pytest>=8.3",                  # test runner
-    "httpx>=0.28",                  # needed by FastAPI's TestClient
+    "ruff>=0.8", # linter + formatter (replaces flake8, isort, black)
+    "pytest>=8.3", # test runner
+    "httpx2>=2.16.2", # HTTP client behind FastAPI's TestClient (successor to httpx)
 ]
 
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+
+# Don't format the guide's code blocks: they're shortened excerpts with aligned comments.
+[tool.ruff.format]
+exclude = ["REVISION_GUIDE.md"]
 
 [tool.ruff.lint]
 # E/F = pycodestyle + pyflakes basics, I = import sorting, UP = modern syntax, B = common bugs
