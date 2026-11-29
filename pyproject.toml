@@ -1,0 +1,37 @@
+# Python project definition, managed by uv.
+#   uv sync          -> creates .venv and installs everything below (exact versions go to uv.lock)
+#   uv add <pkg>     -> adds a runtime dependency here and re-locks
+#   uv run <cmd>     -> runs a command inside .venv without activating it
+# No [build-system] table: this is an application, not a library, so uv won't try
+# to package/install it - it just installs the dependencies.
+
+[project]
+name = "enterprise-ai-assistant"
+version = "0.1.0"
+description = "8-layer internal company AI assistant (RAG, tools, RBAC, guardrails, cache, evals)"
+requires-python = ">=3.12,<3.13"    # pinned to 3.12 to match the Docker image
+dependencies = [
+    "fastapi>=0.115",               # web framework for the API (/health now, /chat next)
+    "uvicorn[standard]>=0.32",      # ASGI server that actually runs FastAPI
+    "pydantic-settings>=2.6",       # loads typed config from env vars / .env
+]
+
+# Dev-only tools (PEP 735 dependency groups). uv installs the "dev" group by default.
+[dependency-groups]
+dev = [
+    "ruff>=0.8",                    # linter + formatter (replaces flake8, isort, black)
+    "pytest>=8.3",                  # test runner
+    "httpx>=0.28",                  # needed by FastAPI's TestClient
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+# E/F = pycodestyle + pyflakes basics, I = import sorting, UP = modern syntax, B = common bugs
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]                  # lets tests do `import app...` from the project root

@@ -1,0 +1,34 @@
+# Files git should never track for this project.
+
+# --- Secrets ---
+# Real keys/passwords live in .env (copied from .env.example). Never commit it.
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+# uv creates the virtual environment here
+.venv/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# --- Node / Next.js (web UI, added in the Base step) ---
+node_modules/
+.next/
+out/
+
+# --- Data ---
+# The cloned GitLab handbook is large and re-downloadable, so keep it out of git.
+# Small synthetic datasets in data/synthetic and data/evals ARE committed.
+data/raw/
+
+# --- Misc ---
+*.log
+.DS_Store
+.idea/
+.vscode/
